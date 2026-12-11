@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth">
+  <div class="logo">Rp</div>
+  <h1>Catatan Keuanganku</h1>
+  <p class="muted">Masuk untuk melanjutkan</p>
+  <form method="post" class="form">
+    <label>Email <input type="email" name="email" value="{{ request.form.email }}" placeholder="nama@email.com" required></label>
+    <label>Kata Sandi <input type="password" name="password" required></label>
+    <button class="btn" type="submit">Masuk</button>
+  </form>
+  <p class="muted tengah">Belum punya akun? <a href="{{ url_for('auth.register') }}">Daftar</a></p>
+</div>
+{% endblock %}

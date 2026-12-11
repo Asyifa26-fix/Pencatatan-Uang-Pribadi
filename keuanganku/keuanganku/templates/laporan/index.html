@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_periode.html" import navigasi %}
+{% block header %}<h1>Laporan Bulanan</h1>{% endblock %}
+{% block content %}
+{{ navigasi('laporan.index', bulan, tahun) }}
+<section class="kartu ringkasan">
+  <div><span class="muted">Total Pemasukan</span><strong>{{ lap.pemasukan|rupiah }}</strong></div>
+  <div><span class="muted">Total Pengeluaran</span><strong>{{ lap.pengeluaran|rupiah }}</strong></div>
+  <div><span class="muted">Selisih</span><strong>{{ lap.selisih|rupiah }}</strong></div>
+</section>
+<h2>Pengeluaran per Minggu</h2>
+<section class="kartu grafik-minggu">
+  {% for m in lap.minggu %}
+  <div class="kolom" title="{{ m.total|rupiah }}">
+    <div class="batang" style="height: {{ m.tinggi }}%"></div>
+    <small>{{ m.label }}</small>
+  </div>
+  {% endfor %}
+</section>
+<h2>Pengeluaran per Kategori</h2>
+<section class="kartu">
+  {% for k in lap.kategori %}
+  <div class="baris-grafik">
+    <span>{{ k.nama }}</span>
+    <div class="bar"><div class="isi" style="width: {{ k.persen }}%"></div></div>
+    <small>{{ k.persen }}%</small>
+  </div>
+  {% else %}
+  <p class="kosong">Belum ada pengeluaran pada bulan ini.</p>
+  {% endfor %}
+</section>
+{% endblock %}

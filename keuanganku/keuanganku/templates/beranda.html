@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_periode.html" import navigasi %}
+{% block header %}
+<h1>Beranda</h1>
+<form method="post" action="{{ url_for('auth.logout') }}"><button class="link-btn" type="submit">Keluar</button></form>
+{% endblock %}
+{% block content %}
+{{ navigasi('beranda.index', bulan, tahun) }}
+<section class="kartu">
+  <p class="muted">Saldo Terkini</p>
+  <p class="nominal-besar">{{ saldo|rupiah }}</p>
+</section>
+<div class="grid2">
+  <section class="kartu"><p class="muted">Pemasukan</p><strong class="masuk">{{ total.pemasukan|rupiah }}</strong></section>
+  <section class="kartu"><p class="muted">Pengeluaran</p><strong class="keluar">{{ total.pengeluaran|rupiah }}</strong></section>
+</div>
+{% for p in peringatan %}<div class="peringatan peringatan-{{ p.status }}">&#9888; {{ p.pesan }}</div>{% endfor %}
+<div class="judul-bagian">
+  <h2>Transaksi Terbaru</h2>
+  <a href="{{ url_for('transaksi.daftar', bulan=bulan, tahun=tahun) }}">Lihat semua</a>
+</div>
+{% include "_daftar_transaksi.html" %}
+<a class="fab" href="{{ url_for('transaksi.tambah') }}" aria-label="Tambah transaksi">+</a>
+{% endblock %}

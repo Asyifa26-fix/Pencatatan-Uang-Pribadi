@@ -1,0 +1,13 @@
+{% if rows %}
+<ul class="daftar">
+  {% for t in rows %}
+  <li><a href="{{ url_for('transaksi.ubah', trx_id=t.id) }}">
+    <div><strong>{{ t.catatan or t.kategori }}</strong><small>{{ t.kategori }} · {{ t.tanggal }}</small></div>
+    {% if t.tipe == 'pemasukan' %}<span class="masuk">+ {{ t.jumlah|rupiah }}</span>
+    {% else %}<span class="keluar">- {{ t.jumlah|rupiah }}</span>{% endif %}
+  </a></li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="kosong">Belum ada transaksi pada periode ini.</p>
+{% endif %}

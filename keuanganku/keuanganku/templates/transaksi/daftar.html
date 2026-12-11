@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_periode.html" import navigasi %}
+{% block header %}
+<a href="{{ url_for('beranda.index') }}" class="kembali" aria-label="Kembali">&larr;</a>
+<h1>Semua Transaksi</h1>
+{% endblock %}
+{% block content %}
+{{ navigasi('transaksi.daftar', s.bulan, s.tahun) }}
+<form method="get" class="form saring">
+  <input type="hidden" name="bulan" value="{{ s.bulan }}"><input type="hidden" name="tahun" value="{{ s.tahun }}">
+  <input name="q" value="{{ s.keyword or '' }}" placeholder="Cari catatan...">
+  <div class="grid2">
+    <select name="tipe">
+      <option value="">Semua jenis</option>
+      <option value="pemasukan" {{ 'selected' if s.tipe == 'pemasukan' }}>Pemasukan</option>
+      <option value="pengeluaran" {{ 'selected' if s.tipe == 'pengeluaran' }}>Pengeluaran</option>
+    </select>
+    <select name="kategori">
+      <option value="">Semua kategori</option>
+      {% for k in kategori %}<option value="{{ k.id }}" {{ 'selected' if s.category_id == k.id }}>{{ k.nama }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="grid2">
+    <button class="btn" type="submit">Terapkan</button>
+    <a class="btn btn-garis" href="{{ url_for('transaksi.ekspor', bulan=s.bulan, tahun=s.tahun, tipe=s.tipe or '', kategori=s.category_id or '', q=s.keyword or '') }}">Unduh CSV</a>
+  </div>
+</form>
+{% include "_daftar_transaksi.html" %}
+{% endblock %}

@@ -1,0 +1,8 @@
+{% macro navigasi(endpoint, bulan, tahun) %}
+{% set p = geser_periode(bulan, tahun, -1) %}{% set n = geser_periode(bulan, tahun, 1) %}
+<div class="periode">
+  <a href="{{ url_for(endpoint, bulan=p[0], tahun=p[1], **kwargs) }}" aria-label="Bulan sebelumnya">&#9664;</a>
+  <span>{{ nama_bulan(bulan) }} {{ tahun }}</span>
+  <a href="{{ url_for(endpoint, bulan=n[0], tahun=n[1], **kwargs) }}" aria-label="Bulan berikutnya">&#9654;</a>
+</div>
+{% endmacro %}

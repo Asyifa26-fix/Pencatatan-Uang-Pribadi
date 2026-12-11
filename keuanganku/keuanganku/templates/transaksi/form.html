@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block header %}
+<a href="{{ url_for('beranda.index') }}" class="kembali" aria-label="Kembali">&larr;</a>
+<h1>{{ 'Ubah' if trx else 'Tambah' }} Transaksi</h1>
+{% endblock %}
+{% block content %}
+<form method="post" class="form" id="form-trx">
+  <div class="tab">
+    {% for t in ['pengeluaran', 'pemasukan'] %}
+    <label class="tab-item"><input type="radio" name="tipe" value="{{ t }}" {{ 'checked' if data.tipe == t }}><span>{{ t|capitalize }}</span></label>
+    {% endfor %}
+  </div>
+  <label>Jumlah (Rp) <input name="jumlah" inputmode="numeric" value="{{ data.jumlah }}" placeholder="0" required autofocus></label>
+  <label>Kategori
+    <select name="category_id" required>
+      <option value="">Pilih kategori</option>
+      {% for k in kategori %}
+      <option value="{{ k.id }}" data-tipe="{{ k.tipe }}" {{ 'selected' if data.category_id|string == k.id|string }}>{{ k.nama }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Tanggal <input type="date" name="tanggal" value="{{ data.tanggal }}"></label>
+  <small class="muted">Terisi otomatis dengan hari ini</small>
+  <label>Catatan (opsional) <textarea name="catatan" maxlength="255" placeholder="Tulis catatan...">{{ data.catatan or '' }}</textarea></label>
+  <button class="btn" type="submit">Simpan</button>
+</form>
+{% if trx %}
+<form method="post" action="{{ url_for('transaksi.hapus', trx_id=trx.id) }}" onsubmit="return confirm('Hapus transaksi ini?')">
+  <button class="btn btn-garis" type="submit">Hapus Transaksi</button>
+</form>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+  // Tampilkan hanya kategori yang sesuai jenis transaksi yang dipilih.
+  const form = document.getElementById('form-trx');
+  const pilih = form.querySelector('select[name=category_id]');
+  function saring() {
+    const tipe = form.querySelector('input[name=tipe]:checked').value;
+    for (const o of pilih.options) {
+      if (!o.dataset.tipe) continue;
+      o.hidden = o.dataset.tipe !== tipe;
+      if (o.hidden && o.selected) pilih.value = '';
+    }
+  }
+  form.querySelectorAll('input[name=tipe]').forEach(r => r.addEventListener('change', saring));
+  saring();
+</script>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_periode.html" import navigasi %}
+{% block header %}<h1>Anggaran Bulanan</h1>{% endblock %}
+{% block content %}
+{{ navigasi('anggaran.index', bulan, tahun) }}
+{% for a in anggaran %}
+<section class="kartu">
+  <div class="judul-bagian">
+    <strong>{{ a.kategori }}</strong>
+    <small>{{ a.terpakai|rupiah }} / {{ a.batas|rupiah }}</small>
+  </div>
+  <div class="bar"><div class="isi isi-{{ a.status }}" style="width: {{ [a.persen, 100]|min }}%"></div></div>
+  <div class="judul-bagian">
+    {% if a.status == 'lewat' %}
+      <small class="keluar"><strong>Batas terlampaui {{ (a.terpakai - a.batas)|rupiah }}!</strong></small>
+    {% else %}
+      <small class="muted">Sisa {{ a.sisa|rupiah }} · {{ a.persen }}%{{ ' (hampir habis)' if a.status == 'hampir' }}</small>
+    {% endif %}
+    <form method="post" action="{{ url_for('anggaran.hapus', budget_id=a.id) }}">
+      <input type="hidden" name="bulan" value="{{ bulan }}"><input type="hidden" name="tahun" value="{{ tahun }}">
+      <button class="link-btn bahaya" type="submit">Hapus</button>
+    </form>
+  </div>
+</section>
+{% else %}
+<p class="kosong">Belum ada anggaran untuk bulan ini.</p>
+{% endfor %}
+<form method="post" action="{{ url_for('anggaran.atur') }}" class="form kartu">
+  <strong>+ Atur Anggaran</strong>
+  <input type="hidden" name="bulan" value="{{ bulan }}"><input type="hidden" name="tahun" value="{{ tahun }}">
+  <select name="category_id" required>
+    <option value="">Pilih kategori pengeluaran</option>
+    {% for k in kategori %}<option value="{{ k.id }}">{{ k.nama }}</option>{% endfor %}
+  </select>
+  <input name="batas" inputmode="numeric" placeholder="Batas anggaran (Rp)" required>
+  <button class="btn" type="submit">Simpan Anggaran</button>
+</form>
+{% endblock %}

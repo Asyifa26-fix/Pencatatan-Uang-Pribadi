@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block header %}<h1>Terjadi Kesalahan</h1>{% endblock %}
+{% block content %}
+<div class="kartu"><p>{{ pesan }}</p><a class="btn" href="{{ url_for('beranda.index') }}">Kembali ke Beranda</a></div>
+{% endblock %}

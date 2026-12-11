@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Buat Akun Baru{% endblock %}
+{% block content %}
+<div class="auth">
+  <h1>Buat Akun Baru</h1>
+  <p class="muted">Data keuanganmu hanya bisa dilihat olehmu</p>
+  <form method="post" class="form">
+    <label>Nama <input name="nama" value="{{ request.form.nama }}" placeholder="Nama lengkap" maxlength="100" required></label>
+    <label>Email <input type="email" name="email" value="{{ request.form.email }}" placeholder="nama@email.com" required></label>
+    <label>Kata Sandi <input type="password" name="password" placeholder="Minimal 8 karakter" minlength="8" required></label>
+    <label>Konfirmasi Kata Sandi <input type="password" name="konfirmasi" placeholder="Ulangi kata sandi" required></label>
+    <label>Saldo Awal (Rp) <input name="saldo_awal" inputmode="numeric" value="{{ request.form.saldo_awal or 0 }}"></label>
+    <button class="btn" type="submit">Daftar</button>
+  </form>
+  <p class="muted tengah">Sudah punya akun? <a href="{{ url_for('auth.login') }}">Masuk</a></p>
+</div>
+{% endblock %}

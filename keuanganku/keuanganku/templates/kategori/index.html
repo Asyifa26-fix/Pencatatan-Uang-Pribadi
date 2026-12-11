@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block header %}<h1>Kelola Kategori</h1>{% endblock %}
+{% block content %}
+<div class="tab">
+  {% for t in ['pengeluaran', 'pemasukan'] %}
+  <a class="tab-item {{ 'aktif' if tipe == t }}" href="{{ url_for('kategori.index', tipe=t) }}"><span>{{ t|capitalize }}</span></a>
+  {% endfor %}
+</div>
+<ul class="daftar">
+  {% for k in kategori %}
+  <li class="baris-kategori">
+    <strong>{{ k.nama }}</strong>
+    {% if k.is_default %}
+      <small class="muted">Bawaan</small>
+    {% else %}
+      <details>
+        <summary>Ubah | Hapus</summary>
+        <form method="post" action="{{ url_for('kategori.ubah', category_id=k.id) }}" class="sebaris">
+          <input type="hidden" name="tipe" value="{{ tipe }}">
+          <input name="nama" value="{{ k.nama }}" maxlength="50" required>
+          <button class="btn-kecil" type="submit">Simpan</button>
+        </form>
+        <form method="post" action="{{ url_for('kategori.hapus', category_id=k.id) }}" onsubmit="return confirm('Hapus kategori ini?')">
+          <input type="hidden" name="tipe" value="{{ tipe }}">
+          <button class="btn-kecil bahaya" type="submit">Hapus</button>
+        </form>
+      </details>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+<form method="post" action="{{ url_for('kategori.tambah') }}" class="form sebaris">
+  <input type="hidden" name="tipe" value="{{ tipe }}">
+  <input name="nama" placeholder="Nama kategori baru" maxlength="50" required>
+  <button class="btn" type="submit">+ Tambah Kategori</button>
+</form>
+{% endblock %}
